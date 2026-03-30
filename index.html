@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <title>User Authentication</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        text-align: center;
+      }
+
+      .container {
+        width: 300px;
+        margin: auto;
+        margin-top: 50px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px gray;
+      }
+
+      input {
+        width: 90%;
+        padding: 8px;
+        margin: 8px;
+      }
+
+      button {
+        padding: 8px 15px;
+        margin: 5px;
+        background: blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: darkblue;
+      }
+
+      #logoutBtn {
+        display: none;
+        background: red;
+      }
+
+      #message {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Register</h2>
+      <input type="text" id="regUser" placeholder="Username" /><br />
+      <input type="password" id="regPass" placeholder="Password" /><br />
+      <button onclick="register()">Register</button>
+
+      <h2>Login</h2>
+      <input type="text" id="loginUser" placeholder="Username" /><br />
+      <input type="password" id="loginPass" placeholder="Password" /><br />
+      <button onclick="login()">Login</button>
+
+      <button id="logoutBtn" onclick="logout()">Logout</button>
+
+      <p id="message"></p>
+    </div>
+
+    <script>
+      function register() {
+        let user = document.getElementById("regUser").value;
+        let pass = document.getElementById("regPass").value;
+
+        if (user === "" || pass === "") {
+          showMessage("Please fill all fields", "red");
+          return;
+        }
+
+        localStorage.setItem("username", user);
+        localStorage.setItem("password", pass);
+
+        showMessage("Registered Successfully!", "green");
+      }
+
+      function login() {
+        let user = document.getElementById("loginUser").value;
+        let pass = document.getElementById("loginPass").value;
+
+        let storedUser = localStorage.getItem("username");
+        let storedPass = localStorage.getItem("password");
+
+        if (user === storedUser && pass === storedPass) {
+          showMessage("Login Successful!", "green");
+          document.getElementById("logoutBtn").style.display = "inline-block";
+        } else {
+          showMessage("Invalid Username or Password", "red");
+        }
+      }
+
+      function logout() {
+        showMessage("Logged out successfully", "blue");
+        document.getElementById("logoutBtn").style.display = "none";
+      }
+
+      function showMessage(msg, color) {
+        let message = document.getElementById("message");
+        message.innerText = msg;
+        message.style.color = color;
+      }
+    </script>
+  </body>
+</html>
